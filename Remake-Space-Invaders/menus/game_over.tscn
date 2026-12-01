@@ -62,3 +62,16 @@ modulate = Color(0, 1, 0, 1)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "JOGAR NOVAMENTE"
+
+[node name="voltar_menu" type="Button" parent="VBoxContainer" unique_id=2107437268]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Voltar Para o Menu"
+
+[node name="quit" type="Button" parent="VBoxContainer" unique_id=147654251]
+layout_mode = 2
+text = "QUIT"
+
+[connection signal="pressed" from="VBoxContainer/reset_bnt" to="." method="_on_reset_bnt_pressed"]
+[connection signal="pressed" from="VBoxContainer/voltar_menu" to="." method="_on_voltar_menu_pressed"]
+[connection signal="pressed" from="VBoxContainer/quit" to="." method="_on_quit_pressed"]

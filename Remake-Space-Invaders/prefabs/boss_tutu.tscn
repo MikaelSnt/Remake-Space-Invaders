@@ -1,0 +1,156 @@
+[gd_scene format=3 uid="uid://c8koxc4n4vi3q"]
+
+[ext_resource type="Script" uid="uid://bg36emkat3ai2" path="res://scripts/boss_tutu.gd" id="1_lvkw4"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_dyonr"]
+load_path = "res://.godot/imported/Tubarao(oceano)1-sheet.png-f07492c14b5ea9e3c401ff9fa6092148.ctex"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wpr12"]
+
+[sub_resource type="Animation" id="Animation_bb5nm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_2m5im"]
+resource_name = "explosao "
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.43333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 6]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ljvpp"]
+resource_name = "idle"
+length = 1.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.36666667, 0.56666666, 0.7, 0.8666667, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_yu4lb"]
+resource_name = "preparando_tiro"
+length = 0.46666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [5, 6]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dp7vw"]
+_data = {
+&"RESET": SubResource("Animation_bb5nm"),
+&"explosao ": SubResource("Animation_2m5im"),
+&"idle": SubResource("Animation_ljvpp"),
+&"preparando_tiro": SubResource("Animation_yu4lb")
+}
+
+[node name="boss_tutu" type="Area2D" unique_id=2004630527 groups=["Boss", "inimigo"]]
+scale = Vector2(6, 6)
+collision_layer = 2
+collision_mask = 7
+script = ExtResource("1_lvkw4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1313881920]
+texture = SubResource("CompressedTexture2D_dyonr")
+hframes = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1456191122]
+scale = Vector2(1.5823812, 1.6179984)
+shape = SubResource("RectangleShape2D_wpr12")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1171264315]
+libraries/ = SubResource("AnimationLibrary_dp7vw")
+autoplay = &"idle"
+
+[node name="valor" type="Label" parent="." unique_id=1225371967]
+visible = false
+offset_left = -10.0
+offset_top = -28.75
+offset_right = 52.0
+offset_bottom = 21.25
+scale = Vector2(0.31815916, 0.28232917)
+theme_override_font_sizes/font_size = 36
+text = "000"

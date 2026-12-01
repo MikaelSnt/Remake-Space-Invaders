@@ -7,8 +7,15 @@ extends Control
 func _ready() -> void:
 	get_tree().paused = false
 	valor_pontu.text = " %04d" % GameManager.pontuacao
-	reset_bnt.pressed.connect(_on_botao_reiniciar_pressed)
-	reset_bnt.grab_focus() # deixa usar o  Enter ou Espaço
+	reset_bnt.grab_focus() 
 
-func _on_botao_reiniciar_pressed() -> void:
+func _on_reset_bnt_pressed() -> void:
 	GameManager.resetar_jogo()
+
+
+func _on_voltar_menu_pressed() -> void:
+	get_tree().change_scene_to_file("res://menus/menu_inicial.tscn")
+
+
+func _on_quit_pressed() -> void:
+	get_tree().quit()

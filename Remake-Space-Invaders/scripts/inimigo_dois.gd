@@ -1,0 +1,4 @@
+extends Inimigo_base
+func _ready() -> void:
+	super._ready()
+	pontos = 20 

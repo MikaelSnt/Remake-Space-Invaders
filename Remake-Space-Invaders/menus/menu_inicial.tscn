@@ -1,0 +1,298 @@
+[gd_scene format=3 uid="uid://djopkgymof0lw"]
+
+[ext_resource type="Script" uid="uid://v8esrru2hhs0" path="res://scripts/menu_inicial.gd" id="1_nh4uw"]
+[ext_resource type="Texture2D" uid="uid://dmbef4iw6ydmy" path="res://assets/fundos/Stars Small_1.png" id="1_yg7c7"]
+[ext_resource type="Texture2D" uid="uid://2um0iltkmb6" path="res://assets/inimigos/Tubarao(oceano)1.png" id="2_44sa5"]
+[ext_resource type="FontFile" uid="uid://ctmw63d4tq1sn" path="res://assets/fontes/Kenney High.ttf" id="3_nh4uw"]
+[ext_resource type="Texture2D" uid="uid://cggt1tjvhwjwb" path="res://assets/naves/submarino1.png" id="4_xvfuv"]
+[ext_resource type="Texture2D" uid="uid://mapaqm80cpp3" path="res://assets/naves/XBESTA(medieval)1.png" id="5_156rp"]
+[ext_resource type="Texture2D" uid="uid://byj37wk8y1wur" path="res://assets/naves/nave1.png" id="6_0f8cw"]
+[ext_resource type="Texture2D" uid="uid://2buhrd5od8xe" path="res://assets/inimigos/polvo1.png" id="6_xvfuv"]
+[ext_resource type="FontFile" uid="uid://bt5ednruiu0kk" path="res://assets/fontes/Kenney High Square.ttf" id="8_1fg5c"]
+[ext_resource type="Texture2D" uid="uid://df7uo21dfjgr6" path="res://assets/inimigos/alienverm1.png" id="8_xvfuv"]
+[ext_resource type="Texture2D" uid="uid://nwqht4svfdgx" path="res://assets/inimigos/slime(medieval)1.png" id="9_156rp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k11q5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nh4uw"]
+bg_color = Color(0, 0, 0, 0.4745098)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0.9651764, 0.22386175, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vvyuj"]
+
+[sub_resource type="Animation" id="Animation_xvfuv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("comandos:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("comandos2:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_156rp"]
+resource_name = "idle"
+length = 3.0000000000000004
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("comandos:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5, 2.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("comandos2:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.4666667, 2.7666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0f8cw"]
+_data = {
+&"RESET": SubResource("Animation_xvfuv"),
+&"idle": SubResource("Animation_156rp")
+}
+
+[node name="Menu_inicial" type="Control" unique_id=1451974624]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nh4uw")
+
+[node name="bg_fundo" type="ColorRect" parent="." unique_id=889998045]
+z_index = -7
+layout_mode = 0
+offset_left = -1.9999999
+offset_top = -5.999999
+offset_right = 38.0
+offset_bottom = 34.0
+scale = Vector2(27.168705, 47.98607)
+color = Color(0, 0, 0, 1)
+
+[node name="highscore" type="Label" parent="." unique_id=526378717]
+layout_mode = 0
+offset_left = 362.0
+offset_top = 36.0
+offset_right = 606.0
+offset_bottom = 86.0
+theme_override_fonts/font = ExtResource("3_nh4uw")
+theme_override_font_sizes/font_size = 60
+text = "Recorde: 0000"
+
+[node name="estrelas" type="Sprite2D" parent="." unique_id=1913568520]
+position = Vector2(575, 987.00006)
+scale = Vector2(0.28996924, 0.4841525)
+texture = ExtResource("1_yg7c7")
+
+[node name="Titulo" type="Label" parent="." unique_id=1549925334]
+layout_mode = 0
+offset_left = 199.0
+offset_top = 251.0
+offset_right = 942.0
+offset_bottom = 304.0
+theme_override_fonts/font = ExtResource("3_nh4uw")
+theme_override_font_sizes/font_size = 60
+text = "REMAKE SPACE INVADERS"
+
+[node name="fases" type="Label" parent="." unique_id=2003799605]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 477.0
+offset_right = 1003.0
+offset_bottom = 522.0
+theme_override_fonts/font = ExtResource("3_nh4uw")
+theme_override_font_sizes/font_size = 50
+text = "Oceano •••••••         ••••••• Medieval •••••••           •••••••  Espaço  •••••••"
+
+[node name="submarino" type="TextureRect" parent="fases" unique_id=1364003640]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 208.0
+offset_top = 0.9999995
+offset_right = 272.0
+offset_bottom = 65.0
+scale = Vector2(0.7945815, 0.73018205)
+texture = ExtResource("4_xvfuv")
+
+[node name="xbesta" type="TextureRect" parent="fases" unique_id=2086886625]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 594.0
+offset_right = 658.0
+offset_bottom = 64.0
+scale = Vector2(0.795, 0.732)
+texture = ExtResource("5_156rp")
+stretch_mode = 5
+
+[node name="espaco" type="TextureRect" parent="fases" unique_id=2107462570]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 985.0
+offset_right = 1049.0
+offset_bottom = 64.0
+scale = Vector2(0.795, 0.795)
+texture = ExtResource("6_0f8cw")
+
+[node name="tabela_pontos" type="VBoxContainer" parent="." unique_id=90500464]
+layout_mode = 0
+offset_left = 169.0
+offset_top = 652.0
+offset_right = 912.0
+offset_bottom = 983.0
+theme_override_constants/separation = 25
+
+[node name="boss" type="HBoxContainer" parent="tabela_pontos" unique_id=357561038]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="bossft" type="TextureRect" parent="tabela_pontos/boss" unique_id=1541031067]
+self_modulate = Color(0.19607843, 0.19607843, 0.19607843, 0.53333336)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("2_44sa5")
+stretch_mode = 5
+
+[node name="pontos_boss" type="Label" parent="tabela_pontos/boss" unique_id=262564640]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_nh4uw")
+theme_override_font_sizes/font_size = 42
+text = "= ?? Pontos"
+
+[node name="inimigo_3" type="HBoxContainer" parent="tabela_pontos" unique_id=850230480]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="foto_3" type="TextureRect" parent="tabela_pontos/inimigo_3" unique_id=392754110]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("8_xvfuv")
+stretch_mode = 5
+
+[node name="pontos_3" type="Label" parent="tabela_pontos/inimigo_3" unique_id=46943272]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_nh4uw")
+theme_override_font_sizes/font_size = 42
+text = "= 30 Pontos"
+
+[node name="inimigo_2" type="HBoxContainer" parent="tabela_pontos" unique_id=47861090]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="foto_2" type="TextureRect" parent="tabela_pontos/inimigo_2" unique_id=364746915]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("9_156rp")
+stretch_mode = 5
+
+[node name="pontos_2" type="Label" parent="tabela_pontos/inimigo_2" unique_id=1243463930]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_nh4uw")
+theme_override_font_sizes/font_size = 42
+text = "= 20 Pontos"
+
+[node name="inimigo_1" type="HBoxContainer" parent="tabela_pontos" unique_id=221575332]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="foto" type="TextureRect" parent="tabela_pontos/inimigo_1" unique_id=1014053533]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("6_xvfuv")
+stretch_mode = 5
+
+[node name="pontos" type="Label" parent="tabela_pontos/inimigo_1" unique_id=458423644]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_nh4uw")
+theme_override_font_sizes/font_size = 42
+text = "= 10 Pontos"
+
+[node name="jogar_btn" type="Button" parent="." unique_id=79087824]
+custom_minimum_size = Vector2(380, 85)
+layout_mode = 0
+offset_left = 169.0
+offset_top = 1152.0
+offset_right = 912.0
+offset_bottom = 1237.0
+theme_override_colors/font_color = Color(0, 0.8745098, 0, 1)
+theme_override_fonts/font = ExtResource("8_1fg5c")
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = SubResource("StyleBoxEmpty_k11q5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_nh4uw")
+text = "JOGAR "
+
+[node name="quitar_btn" type="Button" parent="." unique_id=90511361]
+custom_minimum_size = Vector2(380, 85)
+layout_mode = 0
+offset_left = 169.0
+offset_top = 1262.0
+offset_right = 912.0
+offset_bottom = 1347.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_1fg5c")
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = SubResource("StyleBoxEmpty_vvyuj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_nh4uw")
+text = "SAIR "
+
+[node name="comandos" type="Label" parent="." unique_id=1120026403]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 1757.0
+offset_right = 346.0
+offset_bottom = 1789.0
+theme_override_fonts/font = ExtResource("3_nh4uw")
+theme_override_font_sizes/font_size = 36
+text = "PRESSIONE JOGAR OU ENTER "
+
+[node name="comandos2" type="Label" parent="." unique_id=1749507539]
+layout_mode = 0
+offset_left = 542.0
+offset_top = 1757.0
+offset_right = 1069.0
+offset_bottom = 1789.0
+theme_override_fonts/font = ExtResource("3_nh4uw")
+theme_override_font_sizes/font_size = 36
+text = "CONTROLES: A/D OU SETAS • ESPAÇO PARA ATIRAR"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1060078800]
+libraries/ = SubResource("AnimationLibrary_0f8cw")
+autoplay = &"idle"
+
+[connection signal="pressed" from="jogar_btn" to="." method="_on_jogar_btn_pressed"]
+[connection signal="pressed" from="quitar_btn" to="." method="_on_quitar_btn_pressed"]

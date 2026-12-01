@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dgmdsr25amkuk"
-path="res://.godot/imported/nave_attack.png-617bc1b919a5bcc694f404db74a12ccb.ctex"
+uid="uid://ddk3creuvqa2x"
+path="res://.godot/imported/tiroduplo.png-45a5163a3b20b0f6434e5a0873426f48.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/nave_attack.png"
-dest_files=["res://.godot/imported/nave_attack.png-617bc1b919a5bcc694f404db74a12ccb.ctex"]
+source_file="res://assets/poderes/tiroduplo.png"
+dest_files=["res://.godot/imported/tiroduplo.png-45a5163a3b20b0f6434e5a0873426f48.ctex"]
 
 [params]
 

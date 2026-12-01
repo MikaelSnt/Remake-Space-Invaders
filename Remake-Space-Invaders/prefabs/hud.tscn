@@ -1,39 +1,432 @@
 [gd_scene format=3 uid="uid://bbwcwimn71ifw"]
 
 [ext_resource type="Script" uid="uid://brrjo52wmfwc5" path="res://scripts/canvas.gd" id="1_73jnp"]
+[ext_resource type="Texture2D" uid="uid://be84lxudmwles" path="res://assets/naves/nave-Sheet.png" id="2_3ehsa"]
+[ext_resource type="Texture2D" uid="uid://ckfi2t40rl7vj" path="res://assets/poderes/tiroforte.png" id="2_ia4ll"]
+[ext_resource type="Texture2D" uid="uid://ba3nbi34ryk35" path="res://assets/naves/submarino-Sheet.png" id="3_d7ypv"]
+[ext_resource type="Texture2D" uid="uid://ddk3creuvqa2x" path="res://assets/poderes/tiroduplo.png" id="3_li2s2"]
+[ext_resource type="Texture2D" uid="uid://buiytfmlbugub" path="res://assets/poderes/velocidade.png" id="4_7ujfc"]
+[ext_resource type="Texture2D" uid="uid://67s1y7kor72y" path="res://assets/naves/XBESTA(medieval)1-sheet.png" id="4_env85"]
+
+[sub_resource type="Animation" id="Animation_448xx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/vida_sprite:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimationPlayer/vida_sprite:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimationPlayer/vida_sprite:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimationPlayer/vida_sprite2:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AnimationPlayer/vida_sprite3:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("AnimationPlayer/vida_sprite2:self_modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("AnimationPlayer/vida_sprite3:self_modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_d7ypv"]
+resource_name = "dano"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/vida_sprite:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimationPlayer/vida_sprite:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimationPlayer/vida_sprite:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimationPlayer/vida_sprite2:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AnimationPlayer/vida_sprite3:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("AnimationPlayer/vida_sprite2:self_modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("AnimationPlayer/vida_sprite3:self_modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_env85"]
+resource_name = "dano_dois"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/vida_sprite2:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimationPlayer/vida_sprite3:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimationPlayer/vida_sprite2:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ia4ll"]
+resource_name = "dano_tres"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/vida_sprite:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimationPlayer/vida_sprite:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimationPlayer/vida_sprite:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 0.6333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_mbxvq"]
+resource_name = "dano_um"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/vida_sprite3:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimationPlayer/vida_sprite3:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimationPlayer/vida_sprite:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimationPlayer/vida_sprite2:self_modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_li2s2"]
+_data = {
+&"RESET": SubResource("Animation_448xx"),
+&"dano": SubResource("Animation_d7ypv"),
+&"dano_dois": SubResource("Animation_env85"),
+&"dano_tres": SubResource("Animation_ia4ll"),
+&"dano_um": SubResource("Animation_mbxvq")
+}
 
 [node name="HUD" type="CanvasLayer" unique_id=1071822475]
 process_mode = 3
 script = ExtResource("1_73jnp")
+tex_tiro_forte = ExtResource("2_ia4ll")
+tex_tiro_duplo = ExtResource("3_li2s2")
+tex_velocidade = ExtResource("4_7ujfc")
 
 [node name="texto_Pontos" type="Label" parent="." unique_id=2032815189]
-offset_right = 40.0
-offset_bottom = 23.0
-theme_override_font_sizes/font_size = 36
+offset_left = 53.0
+offset_right = 184.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 70
 text = "Pontos:"
 
 [node name="valor_pontos" type="Label" parent="texto_Pontos" unique_id=2008164279]
 layout_mode = 0
-offset_left = 141.0
+offset_left = 270.0
 offset_top = 3.0
-offset_right = 223.0
-offset_bottom = 53.0
-theme_override_font_sizes/font_size = 36
+offset_right = 430.0
+offset_bottom = 99.0
+theme_override_font_sizes/font_size = 70
 text = "0000"
 
 [node name="texto_Vidas" type="Label" parent="." unique_id=1061812265]
-offset_left = 10.0
-offset_top = 1864.0
-offset_right = 113.0
-offset_bottom = 1914.0
-theme_override_font_sizes/font_size = 36
+offset_left = 11.0
+offset_top = 1803.0
+offset_right = 212.0
+offset_bottom = 1899.0
+theme_override_font_sizes/font_size = 70
 text = "Vidas:"
 
 [node name="valor_vidas" type="Label" parent="texto_Vidas" unique_id=398553503]
 layout_mode = 0
-offset_left = 120.0
-offset_top = 2.0
-offset_right = 160.0
-offset_bottom = 52.0
-theme_override_font_sizes/font_size = 36
+offset_left = 226.0
+offset_top = 4.0
+offset_right = 266.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 70
 text = "3"
+
+[node name="power_icone" type="Label" parent="." unique_id=1043500155]
+offset_left = 727.0
+offset_top = 1799.0
+offset_right = 964.0
+offset_bottom = 1854.0
+theme_override_font_sizes/font_size = 40
+text = "Efeito: "
+
+[node name="icone" type="TextureRect" parent="power_icone" unique_id=73662247]
+layout_mode = 0
+offset_left = 161.0
+offset_top = 5.0
+offset_right = 216.0
+offset_bottom = 60.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="powerup_tempo" type="Label" parent="." unique_id=2116066018]
+offset_left = 727.0
+offset_top = 1846.0
+offset_right = 979.0
+offset_bottom = 1891.0
+theme_override_font_sizes/font_size = 40
+text = "Tempo: o tempo"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=324957317]
+process_mode = 3
+libraries/ = SubResource("AnimationLibrary_li2s2")
+autoplay = &"dano"
+
+[node name="vida_sprite" type="Sprite2D" parent="AnimationPlayer" unique_id=1425406874]
+position = Vector2(363, 1851)
+scale = Vector2(2.875, 2.875)
+texture = ExtResource("2_3ehsa")
+hframes = 3
+vframes = 8
+
+[node name="vida_sprite2" type="Sprite2D" parent="AnimationPlayer" unique_id=492389625]
+position = Vector2(479, 1851)
+scale = Vector2(2.875, 2.875)
+texture = ExtResource("2_3ehsa")
+hframes = 3
+vframes = 8
+
+[node name="vida_sprite3" type="Sprite2D" parent="AnimationPlayer" unique_id=595320898]
+position = Vector2(587, 1855)
+scale = Vector2(2.875, 2.875)
+texture = ExtResource("2_3ehsa")
+hframes = 3
+vframes = 8
+
+[node name="submarino" type="Sprite2D" parent="." unique_id=1287751234]
+visible = false
+scale = Vector2(2.875, 2.875)
+texture = ExtResource("3_d7ypv")
+hframes = 4
+vframes = 4
+
+[node name="xbesta" type="Sprite2D" parent="." unique_id=282314854]
+visible = false
+scale = Vector2(2.875, 2.875)
+texture = ExtResource("4_env85")
+hframes = 10
+
+[node name="nave" type="Sprite2D" parent="." unique_id=1583498273]
+visible = false
+scale = Vector2(2.875, 2.875)
+texture = ExtResource("2_3ehsa")
+hframes = 3
+vframes = 8
