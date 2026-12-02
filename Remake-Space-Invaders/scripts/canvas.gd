@@ -17,6 +17,10 @@ extends CanvasLayer
 @onready var powerup_tempo: Label = $powerup_tempo
 @onready var icone: TextureRect = $power_icone/icone
 
+@onready var esquerda: TouchScreenButton = $esquerda
+@onready var direita: TouchScreenButton = $direita
+@onready var atirar: TouchScreenButton = $atirar
+
 var vida_inicial := 0
 var sprite_inicial := 0
 func _ready() -> void:

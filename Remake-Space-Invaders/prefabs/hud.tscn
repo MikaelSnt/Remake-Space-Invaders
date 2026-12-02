@@ -320,6 +320,8 @@ _data = {
 &"dano_um": SubResource("Animation_mbxvq")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r1s53"]
+
 [node name="HUD" type="CanvasLayer" unique_id=1071822475]
 process_mode = 3
 script = ExtResource("1_73jnp")
@@ -430,3 +432,21 @@ scale = Vector2(2.875, 2.875)
 texture = ExtResource("2_3ehsa")
 hframes = 3
 vframes = 8
+
+[node name="esquerda" type="TouchScreenButton" parent="." unique_id=72274318]
+position = Vector2(203, 1848)
+scale = Vector2(20.217592, 7.1374035)
+shape = SubResource("RectangleShape2D_r1s53")
+action = "esquerda"
+
+[node name="direita" type="TouchScreenButton" parent="." unique_id=1854382037]
+position = Vector2(870, 1846)
+scale = Vector2(20.722845, 7.0799484)
+shape = SubResource("RectangleShape2D_r1s53")
+action = "direita"
+
+[node name="atirar" type="TouchScreenButton" parent="." unique_id=1267092013]
+position = Vector2(535, 1847.0001)
+scale = Vector2(12.027003, 7.3794656)
+shape = SubResource("RectangleShape2D_r1s53")
+action = "atirar"

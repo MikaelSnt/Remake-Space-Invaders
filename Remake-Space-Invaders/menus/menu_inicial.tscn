@@ -22,7 +22,11 @@ border_width_right = 4
 border_width_bottom = 4
 border_color = Color(0, 0.9651764, 0.22386175, 1)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r1s53"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vvyuj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rakln"]
 
 [sub_resource type="Animation" id="Animation_xvfuv"]
 length = 0.001
@@ -256,6 +260,11 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_k11q5")
 theme_override_styles/hover = SubResource("StyleBoxFlat_nh4uw")
 text = "JOGAR "
 
+[node name="TouchScreenButton" type="TouchScreenButton" parent="jogar_btn" unique_id=834261156]
+position = Vector2(372, 45)
+scale = Vector2(11.20855, 2.1895955)
+shape = SubResource("RectangleShape2D_r1s53")
+
 [node name="quitar_btn" type="Button" parent="." unique_id=90511361]
 custom_minimum_size = Vector2(380, 85)
 layout_mode = 0
@@ -269,6 +278,11 @@ theme_override_font_sizes/font_size = 42
 theme_override_styles/normal = SubResource("StyleBoxEmpty_vvyuj")
 theme_override_styles/hover = SubResource("StyleBoxFlat_nh4uw")
 text = "SAIR "
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="quitar_btn" unique_id=1750853295]
+position = Vector2(370.99997, 43)
+scale = Vector2(10.978417, 2.412708)
+shape = SubResource("RectangleShape2D_rakln")
 
 [node name="comandos" type="Label" parent="." unique_id=1120026403]
 layout_mode = 0

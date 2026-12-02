@@ -82,7 +82,7 @@ _data = {
 }
 
 [node name="attack_inimigo" type="Area2D" unique_id=1560179883 groups=["attack_inimigo", "tiros"]]
-scale = Vector2(2.5, 2.5)
+scale = Vector2(3, 3)
 collision_layer = 8
 collision_mask = 101
 script = ExtResource("1_w6jx8")

@@ -55,6 +55,8 @@ func _physics_process(delta: float) -> void:
 	# Acelera os inimigos quando eles vao morrendo 
 	var proporcao_mortos := 1.0 - (float(vivos.size()) / float(total_inimigos_inicial))
 	var velocidade_atual := lerpf(velocidade_inicial, velocidade_maxima, pow(proporcao_mortos, 1.5))
+	if vivos.size() == 1:
+		velocidade_atual = velocidade_maxima * 2.5 
 	position.x += direcao * velocidade_atual * delta
 	
 	# Verifica se algum inimigo vivo encostou na borda da câmera
@@ -71,7 +73,6 @@ func _physics_process(delta: float) -> void:
 	if bateu_na_borda:
 		direcao *= -1
 		position.y += descida
-
 func criar_horda() -> void:
 	velocidade_inicial *= GameManager.inicio_mais_rapido
 	match  GameManager.horda_atual:
