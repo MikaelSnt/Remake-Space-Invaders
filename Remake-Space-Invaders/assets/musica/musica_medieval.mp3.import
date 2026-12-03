@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/musica_medieval.mp3-559e91075c76009689c6919cd
 [params]
 
 loop=false
-loop_offset=0
-bpm=0
+loop_offset=0.0
+bpm=0.0
 beat_count=0
 bar_beats=4

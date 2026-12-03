@@ -12,6 +12,7 @@ var tempo_powerups := 0.0
 var icone_power := -1
 var tocar_musica := true
 var inicio_mais_rapido:= 1.0
+var esta_no_celular := false
 func _ready() -> void:
 	abrir_recorde()
 func resetar_jogo() -> void:

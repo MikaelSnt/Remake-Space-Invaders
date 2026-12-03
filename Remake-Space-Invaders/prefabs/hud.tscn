@@ -363,9 +363,9 @@ theme_override_font_sizes/font_size = 70
 text = "3"
 
 [node name="power_icone" type="Label" parent="." unique_id=1043500155]
-offset_left = 727.0
+offset_left = 726.0
 offset_top = 1799.0
-offset_right = 964.0
+offset_right = 963.0
 offset_bottom = 1854.0
 theme_override_font_sizes/font_size = 40
 text = "Efeito: "
@@ -434,19 +434,13 @@ hframes = 3
 vframes = 8
 
 [node name="esquerda" type="TouchScreenButton" parent="." unique_id=72274318]
-position = Vector2(203, 1848)
-scale = Vector2(20.217592, 7.1374035)
+position = Vector2(262.225, 1705)
+scale = Vector2(27.305, 21.19)
 shape = SubResource("RectangleShape2D_r1s53")
 action = "esquerda"
 
 [node name="direita" type="TouchScreenButton" parent="." unique_id=1854382037]
-position = Vector2(870, 1846)
-scale = Vector2(20.722845, 7.0799484)
+position = Vector2(808.935, 1705)
+scale = Vector2(26.97, 20.908)
 shape = SubResource("RectangleShape2D_r1s53")
 action = "direita"
-
-[node name="atirar" type="TouchScreenButton" parent="." unique_id=1267092013]
-position = Vector2(535, 1847.0001)
-scale = Vector2(12.027003, 7.3794656)
-shape = SubResource("RectangleShape2D_r1s53")
-action = "atirar"

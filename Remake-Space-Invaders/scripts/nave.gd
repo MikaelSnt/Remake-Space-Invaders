@@ -45,9 +45,10 @@ func _physics_process(_delta: float) -> void: #Inputs vou colocar A e D tbm
 	if Input.is_action_pressed("ui_right") or Input.is_action_pressed("direita"):
 		direcao_player += 1.0
 	movimento_player(direcao_player)
-	if Input.is_action_just_pressed("atirar"):
+	if  GameManager.esta_no_celular:
 		atirar()
-
+	elif Input.is_action_just_pressed("atirar"):
+		atirar()
 func movimento_player(direcao_player) -> void:#Movimentação da nave
 	velocity.x = direcao_player * velocidade
 	velocity.y = 0.0

@@ -4,6 +4,8 @@ extends Control
 @onready var highscore: Label = $highscore
 
 func _ready() -> void:
+	if OS.has_feature("mobile"): #Se for um celular 
+		GameManager.esta_no_celular = true
 	get_tree().paused = false
 	highscore.text = "RECORDE: %04d" % GameManager.highscore
 

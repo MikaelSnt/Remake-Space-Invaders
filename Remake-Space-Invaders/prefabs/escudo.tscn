@@ -3,44 +3,60 @@
 [ext_resource type="PackedScene" uid="uid://btfgs5bn3q8te" path="res://prefabs/bloco_escudo.tscn" id="1_i66gx"]
 [ext_resource type="Texture2D" uid="uid://dhvq6felv5gjc" path="res://assets/escudos/oceano/coralbloco1.png" id="2_jfp2b"]
 [ext_resource type="Texture2D" uid="uid://ckinm2a41gk1p" path="res://assets/escudos/oceano/coralbloco2.png" id="3_7xqtj"]
+[ext_resource type="Texture2D" uid="uid://bw5gqnjsmspik" path="res://assets/escudos/espaco/cometabloco1.png" id="3_56swt"]
 [ext_resource type="Texture2D" uid="uid://bs8rdye7aafj7" path="res://assets/escudos/oceano/coralbloco3.png" id="4_sh2do"]
+[ext_resource type="Texture2D" uid="uid://bftix88ie8l0m" path="res://assets/escudos/espaco/cometabloco2.png" id="5_4pib3"]
 [ext_resource type="Texture2D" uid="uid://lqd71bl1bxmm" path="res://assets/escudos/oceano/coralbloco4.png" id="5_6dd4d"]
 [ext_resource type="Texture2D" uid="uid://chjj0r56diyvs" path="res://assets/escudos/oceano/coralbloco5.png" id="6_88r3e"]
 [ext_resource type="Texture2D" uid="uid://6ha7retactaw" path="res://assets/escudos/oceano/coralbloco6.png" id="7_3sifh"]
+[ext_resource type="Texture2D" uid="uid://ca2cwilj4557w" path="res://assets/escudos/espaco/cometabloco3.png" id="7_at5mq"]
 [ext_resource type="Texture2D" uid="uid://bsmrrvm3ftvl4" path="res://assets/escudos/oceano/coralbloco7.png" id="8_ot6c6"]
 [ext_resource type="Texture2D" uid="uid://brk2bo0ts1jf6" path="res://assets/escudos/oceano/coralbloco8.png" id="9_g2kki"]
+[ext_resource type="Texture2D" uid="uid://be1op4vl2wtd4" path="res://assets/escudos/espaco/cometabloco4.png" id="9_tf8mm"]
+[ext_resource type="Texture2D" uid="uid://dgxtvfr2o8r28" path="res://assets/escudos/espaco/cometabloco5.png" id="11_1cdjp"]
+[ext_resource type="Texture2D" uid="uid://dcprafkuarrgv" path="res://assets/escudos/espaco/cometabloco6.png" id="13_ivg4b"]
+[ext_resource type="Texture2D" uid="uid://it544jnb7dp7" path="res://assets/escudos/espaco/cometabloco7.png" id="15_8ap37"]
+[ext_resource type="Texture2D" uid="uid://cu5p6ufjklrgi" path="res://assets/escudos/espaco/cometabloco8.png" id="17_7iuqe"]
 
 [node name="escudo_oceano" type="Node2D" unique_id=251923728]
 scale = Vector2(2, 2)
 
 [node name="bloco_escudo" parent="." unique_id=608849535 instance=ExtResource("1_i66gx")]
 position = Vector2(-41.333332, -15.333334)
-textura_bloco = ExtResource("2_jfp2b")
+textura_oceano = ExtResource("2_jfp2b")
+textura_espaco = ExtResource("3_56swt")
 
 [node name="bloco_escudo2" parent="." unique_id=807414242 instance=ExtResource("1_i66gx")]
 position = Vector2(-13.666668, -15.333334)
-textura_bloco = ExtResource("3_7xqtj")
+textura_oceano = ExtResource("3_7xqtj")
+textura_espaco = ExtResource("5_4pib3")
 
 [node name="bloco_escudo3" parent="." unique_id=770513434 instance=ExtResource("1_i66gx")]
 position = Vector2(13.666667, -15.333334)
-textura_bloco = ExtResource("4_sh2do")
+textura_oceano = ExtResource("4_sh2do")
+textura_espaco = ExtResource("7_at5mq")
 
 [node name="bloco_escudo4" parent="." unique_id=1910301785 instance=ExtResource("1_i66gx")]
 position = Vector2(41, -15.333334)
-textura_bloco = ExtResource("5_6dd4d")
+textura_oceano = ExtResource("5_6dd4d")
+textura_espaco = ExtResource("9_tf8mm")
 
 [node name="bloco_escudo5" parent="." unique_id=325359299 instance=ExtResource("1_i66gx")]
 position = Vector2(-41.333332, 14.666666)
-textura_bloco = ExtResource("6_88r3e")
+textura_oceano = ExtResource("6_88r3e")
+textura_espaco = ExtResource("11_1cdjp")
 
 [node name="bloco_escudo6" parent="." unique_id=210162764 instance=ExtResource("1_i66gx")]
 position = Vector2(-13.666668, 14.666666)
-textura_bloco = ExtResource("7_3sifh")
+textura_oceano = ExtResource("7_3sifh")
+textura_espaco = ExtResource("13_ivg4b")
 
 [node name="bloco_escudo7" parent="." unique_id=1785725962 instance=ExtResource("1_i66gx")]
 position = Vector2(13.666668, 14.666666)
-textura_bloco = ExtResource("8_ot6c6")
+textura_oceano = ExtResource("8_ot6c6")
+textura_espaco = ExtResource("15_8ap37")
 
 [node name="bloco_escudo8" parent="." unique_id=1105843264 instance=ExtResource("1_i66gx")]
 position = Vector2(41, 14.666666)
-textura_bloco = ExtResource("9_g2kki")
+textura_oceano = ExtResource("9_g2kki")
+textura_espaco = ExtResource("17_7iuqe")

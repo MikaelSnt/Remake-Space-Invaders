@@ -141,6 +141,9 @@ func iniciar_nova_onda() -> void:
 		velocidade_inicial = min(velocidade_inicial + aumento_velocidade_por_onda, velocidade_maxima)
 		altura_inicial = min(altura_inicial + descida_inicial_por_onda, altura_maxima_inicial_y)
 		max_tiros_simultaneos += 1
+	for escudo in get_tree().get_nodes_in_group("escudos"):
+			escudo.mudar_sprite()
+			escudo.resetar_escudo()
 	position = Vector2.ZERO
 	direcao = 1
 	cronometro_tiro = 0.0

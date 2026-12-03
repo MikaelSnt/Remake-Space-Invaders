@@ -51,7 +51,7 @@ scale = Vector2(3, 3)
 collision_layer = 4
 collision_mask = 106
 script = ExtResource("1_qjftj")
-velocidade = 2000.0
+velocidade = 1600.0
 
 [node name="sprite_nave" type="Sprite2D" parent="." unique_id=819639605]
 texture = ExtResource("2_qjftj")
