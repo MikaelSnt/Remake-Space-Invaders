@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://mapaqm80cpp3" path="res://assets/naves/XBESTA(medieval)1.png" id="5_156rp"]
 [ext_resource type="Texture2D" uid="uid://byj37wk8y1wur" path="res://assets/naves/nave1.png" id="6_0f8cw"]
 [ext_resource type="Texture2D" uid="uid://2buhrd5od8xe" path="res://assets/inimigos/polvo1.png" id="6_xvfuv"]
-[ext_resource type="FontFile" uid="uid://bt5ednruiu0kk" path="res://assets/fontes/Kenney High Square.ttf" id="8_1fg5c"]
 [ext_resource type="Texture2D" uid="uid://df7uo21dfjgr6" path="res://assets/inimigos/alienverm1.png" id="8_xvfuv"]
 [ext_resource type="Texture2D" uid="uid://nwqht4svfdgx" path="res://assets/inimigos/slime(medieval)1.png" id="9_156rp"]
 
@@ -126,13 +125,14 @@ texture = ExtResource("1_yg7c7")
 
 [node name="Titulo" type="Label" parent="." unique_id=1549925334]
 layout_mode = 0
-offset_left = 199.0
-offset_top = 251.0
-offset_right = 942.0
-offset_bottom = 304.0
+offset_left = 153.0
+offset_top = 252.0
+offset_right = 896.0
+offset_bottom = 305.0
 theme_override_fonts/font = ExtResource("3_nh4uw")
 theme_override_font_sizes/font_size = 60
 text = "REMAKE SPACE INVADERS"
+horizontal_alignment = 1
 
 [node name="fases" type="Label" parent="." unique_id=2003799605]
 layout_mode = 0
@@ -254,7 +254,7 @@ offset_top = 1152.0
 offset_right = 912.0
 offset_bottom = 1237.0
 theme_override_colors/font_color = Color(0, 0.8745098, 0, 1)
-theme_override_fonts/font = ExtResource("8_1fg5c")
+theme_override_fonts/font = ExtResource("3_nh4uw")
 theme_override_font_sizes/font_size = 42
 theme_override_styles/normal = SubResource("StyleBoxEmpty_k11q5")
 theme_override_styles/hover = SubResource("StyleBoxFlat_nh4uw")
@@ -273,7 +273,7 @@ offset_top = 1262.0
 offset_right = 912.0
 offset_bottom = 1347.0
 theme_override_colors/font_color = Color(1, 0, 0, 1)
-theme_override_fonts/font = ExtResource("8_1fg5c")
+theme_override_fonts/font = ExtResource("3_nh4uw")
 theme_override_font_sizes/font_size = 42
 theme_override_styles/normal = SubResource("StyleBoxEmpty_vvyuj")
 theme_override_styles/hover = SubResource("StyleBoxFlat_nh4uw")
