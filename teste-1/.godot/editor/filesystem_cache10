@@ -1,0 +1,5 @@
+78098b89c88a74ebe8c20117b8754620
+::res://::1795394928
+Cena1.tscn::PackedScene::8073037629250489431::1795394131::0::1::::<><><>0<>0<><>::uid://c46irn13afqsj::::res://nave.gd<>uid://c4amxcxy8kthb::::res://icon.svg
+icon.svg::CompressedTexture2D::6809087651774317787::1794973850::1794973862::1::::<><><>0<>0<>38782a7a432d349e2d52e92d67876574<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+nave.gd::GDScript::6872830361944383445::1795394321::0::1::::<>CharacterBody2D<><>0<>0<><>::
