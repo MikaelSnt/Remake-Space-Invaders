@@ -9,7 +9,8 @@ extends  Area2D
 func _ready() -> void:
 	mudar_sprite() #chama assim que entra na cena 
 func receber_dano(_dano: int = 1) -> void:
-	som_dano.play() # toca 
+	if GameManager.tocar_som:
+		som_dano.play() # toca 
 	sprite.visible = false # esconde o escudo quando ele é destruído
 	collision_shape_2d.set_deferred("disabled", true)# desativa a colisão para ele não bloquear mais tiros
 func mudar_sprite(): 

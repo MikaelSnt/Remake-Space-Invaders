@@ -32,6 +32,7 @@ func _physics_process(_delta: float) -> void:
 		horda_anterior = GameManager.horda_atual
 		mudar_cenario(GameManager.horda_atual)
 		atualizar_musica()
+	atualizar_musica()
 func mudar_cenario(horda: int) -> void: #muda o cenario ativando e desativando os outros 
 	match horda: 
 		1:

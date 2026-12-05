@@ -77,7 +77,6 @@ func _physics_process(delta: float) -> void:
 		disparar_linha_de_frente()
 	if bateu_na_borda: # se alguém encostou na parede, inverte e desce
 		direcao *= -1
-		direcao *= -1
 		position.y += descida
 func criar_horda() -> void:
 	velocidade_inicial *= GameManager.inicio_mais_rapido # mutiplica caso tenha passado as 3 hordas
