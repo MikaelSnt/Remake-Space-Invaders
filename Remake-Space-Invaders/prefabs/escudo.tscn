@@ -4,19 +4,27 @@
 [ext_resource type="Texture2D" uid="uid://dhvq6felv5gjc" path="res://assets/escudos/oceano/coralbloco1.png" id="2_jfp2b"]
 [ext_resource type="Texture2D" uid="uid://ckinm2a41gk1p" path="res://assets/escudos/oceano/coralbloco2.png" id="3_7xqtj"]
 [ext_resource type="Texture2D" uid="uid://bw5gqnjsmspik" path="res://assets/escudos/espaco/cometabloco1.png" id="3_56swt"]
+[ext_resource type="Texture2D" uid="uid://dnnhoas1q8mlr" path="res://assets/escudos/medieval/muros(medieval)1.png" id="4_g71ki"]
 [ext_resource type="Texture2D" uid="uid://bs8rdye7aafj7" path="res://assets/escudos/oceano/coralbloco3.png" id="4_sh2do"]
 [ext_resource type="Texture2D" uid="uid://bftix88ie8l0m" path="res://assets/escudos/espaco/cometabloco2.png" id="5_4pib3"]
 [ext_resource type="Texture2D" uid="uid://lqd71bl1bxmm" path="res://assets/escudos/oceano/coralbloco4.png" id="5_6dd4d"]
 [ext_resource type="Texture2D" uid="uid://chjj0r56diyvs" path="res://assets/escudos/oceano/coralbloco5.png" id="6_88r3e"]
 [ext_resource type="Texture2D" uid="uid://6ha7retactaw" path="res://assets/escudos/oceano/coralbloco6.png" id="7_3sifh"]
 [ext_resource type="Texture2D" uid="uid://ca2cwilj4557w" path="res://assets/escudos/espaco/cometabloco3.png" id="7_at5mq"]
+[ext_resource type="Texture2D" uid="uid://bnkouc6ypa0n4" path="res://assets/escudos/medieval/muros(medieval)2.png" id="7_pt1jf"]
 [ext_resource type="Texture2D" uid="uid://bsmrrvm3ftvl4" path="res://assets/escudos/oceano/coralbloco7.png" id="8_ot6c6"]
 [ext_resource type="Texture2D" uid="uid://brk2bo0ts1jf6" path="res://assets/escudos/oceano/coralbloco8.png" id="9_g2kki"]
 [ext_resource type="Texture2D" uid="uid://be1op4vl2wtd4" path="res://assets/escudos/espaco/cometabloco4.png" id="9_tf8mm"]
+[ext_resource type="Texture2D" uid="uid://gyitkfcl3roi" path="res://assets/escudos/medieval/muros(medieval)3.png" id="10_8hwwe"]
 [ext_resource type="Texture2D" uid="uid://dgxtvfr2o8r28" path="res://assets/escudos/espaco/cometabloco5.png" id="11_1cdjp"]
+[ext_resource type="Texture2D" uid="uid://covjcj4rcid8j" path="res://assets/escudos/medieval/muros(medieval)4.png" id="13_231wg"]
 [ext_resource type="Texture2D" uid="uid://dcprafkuarrgv" path="res://assets/escudos/espaco/cometabloco6.png" id="13_ivg4b"]
 [ext_resource type="Texture2D" uid="uid://it544jnb7dp7" path="res://assets/escudos/espaco/cometabloco7.png" id="15_8ap37"]
+[ext_resource type="Texture2D" uid="uid://cevncw5a6x4kg" path="res://assets/escudos/medieval/muros(medieval)5.png" id="16_qg7xa"]
 [ext_resource type="Texture2D" uid="uid://cu5p6ufjklrgi" path="res://assets/escudos/espaco/cometabloco8.png" id="17_7iuqe"]
+[ext_resource type="Texture2D" uid="uid://dg1hoe5mgckq0" path="res://assets/escudos/medieval/muros(medieval)6.png" id="19_0e1ud"]
+[ext_resource type="Texture2D" uid="uid://hel5rv4ttaef" path="res://assets/escudos/medieval/muros(medieval)7.png" id="22_8budv"]
+[ext_resource type="Texture2D" uid="uid://x8wndc8haqel" path="res://assets/escudos/medieval/muros(medieval)8.png" id="25_mnyr4"]
 
 [node name="escudo_oceano" type="Node2D" unique_id=251923728]
 scale = Vector2(2, 2)
@@ -25,38 +33,46 @@ scale = Vector2(2, 2)
 position = Vector2(-41.333332, -15.333334)
 textura_oceano = ExtResource("2_jfp2b")
 textura_espaco = ExtResource("3_56swt")
+textura_medieval = ExtResource("4_g71ki")
 
 [node name="bloco_escudo2" parent="." unique_id=807414242 instance=ExtResource("1_i66gx")]
 position = Vector2(-13.666668, -15.333334)
 textura_oceano = ExtResource("3_7xqtj")
 textura_espaco = ExtResource("5_4pib3")
+textura_medieval = ExtResource("10_8hwwe")
 
 [node name="bloco_escudo3" parent="." unique_id=770513434 instance=ExtResource("1_i66gx")]
 position = Vector2(13.666667, -15.333334)
 textura_oceano = ExtResource("4_sh2do")
 textura_espaco = ExtResource("7_at5mq")
+textura_medieval = ExtResource("16_qg7xa")
 
 [node name="bloco_escudo4" parent="." unique_id=1910301785 instance=ExtResource("1_i66gx")]
 position = Vector2(41, -15.333334)
 textura_oceano = ExtResource("5_6dd4d")
 textura_espaco = ExtResource("9_tf8mm")
+textura_medieval = ExtResource("22_8budv")
 
 [node name="bloco_escudo5" parent="." unique_id=325359299 instance=ExtResource("1_i66gx")]
 position = Vector2(-41.333332, 14.666666)
 textura_oceano = ExtResource("6_88r3e")
 textura_espaco = ExtResource("11_1cdjp")
+textura_medieval = ExtResource("7_pt1jf")
 
 [node name="bloco_escudo6" parent="." unique_id=210162764 instance=ExtResource("1_i66gx")]
 position = Vector2(-13.666668, 14.666666)
 textura_oceano = ExtResource("7_3sifh")
 textura_espaco = ExtResource("13_ivg4b")
+textura_medieval = ExtResource("13_231wg")
 
 [node name="bloco_escudo7" parent="." unique_id=1785725962 instance=ExtResource("1_i66gx")]
 position = Vector2(13.666668, 14.666666)
 textura_oceano = ExtResource("8_ot6c6")
 textura_espaco = ExtResource("15_8ap37")
+textura_medieval = ExtResource("19_0e1ud")
 
 [node name="bloco_escudo8" parent="." unique_id=1105843264 instance=ExtResource("1_i66gx")]
 position = Vector2(41, 14.666666)
 textura_oceano = ExtResource("9_g2kki")
 textura_espaco = ExtResource("17_7iuqe")
+textura_medieval = ExtResource("25_mnyr4")

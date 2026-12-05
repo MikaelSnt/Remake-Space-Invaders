@@ -1,1 +1,2 @@
 extends boss
+#Só herda 

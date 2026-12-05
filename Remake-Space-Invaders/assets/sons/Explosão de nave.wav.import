@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cg21tpqv3q43y"
+path="res://.godot/imported/Explosão de nave.wav-e717ca676cf183928915e0d5c96b438f.sample"
+
+[deps]
+
+source_file="res://assets/sons/Explosão de nave.wav"
+dest_files=["res://.godot/imported/Explosão de nave.wav-e717ca676cf183928915e0d5c96b438f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://ckfi2t40rl7vj" path="res://assets/poderes/tiroforte.png" id="2_408bo"]
 [ext_resource type="Texture2D" uid="uid://ddk3creuvqa2x" path="res://assets/poderes/tiroduplo.png" id="3_3hlws"]
 [ext_resource type="Texture2D" uid="uid://buiytfmlbugub" path="res://assets/poderes/velocidade.png" id="4_fe0mx"]
+[ext_resource type="Texture2D" uid="uid://fbq8c6dqom6r" path="res://assets/poderes/escudo.png" id="5_3hlws"]
+[ext_resource type="AudioStream" uid="uid://btn6loh1yy541" path="res://assets/sons/Power-Up.wav" id="6_fe0mx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_408bo"]
 
@@ -44,13 +46,14 @@ _data = {
 &"idle": SubResource("Animation_3hlws")
 }
 
-[node name="powerups" type="Area2D" unique_id=1247449507]
+[node name="powerups" type="Area2D" unique_id=1247449507 groups=["tirar_da_tela"]]
 scale = Vector2(4, 4)
-collision_mask = 3
+collision_mask = 131
 script = ExtResource("1_887gc")
 textura_tiro_forte = ExtResource("2_408bo")
 textura_tiro_duplo = ExtResource("3_3hlws")
 textura_velocidade = ExtResource("4_fe0mx")
+textura_invuneravel = ExtResource("5_3hlws")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=970618770]
 
@@ -62,6 +65,9 @@ libraries/ = SubResource("AnimationLibrary_fe0mx")
 autoplay = &"idle"
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=447512032]
+
+[node name="som_powerup" type="AudioStreamPlayer2D" parent="." unique_id=176546175]
+stream = ExtResource("6_fe0mx")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

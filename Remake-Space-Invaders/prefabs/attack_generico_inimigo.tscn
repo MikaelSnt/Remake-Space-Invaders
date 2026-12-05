@@ -1,79 +1,26 @@
 [gd_scene format=3 uid="uid://cdu71075y5dc3"]
 
 [ext_resource type="Script" uid="uid://dna10yv1rip1p" path="res://scripts/attack_inimgo_base.gd" id="1_w6jx8"]
-[ext_resource type="Texture2D" uid="uid://ca8wxdw6x03j1" path="res://assets/tiros/tiro-Sheet.png" id="2_t05io"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1i7ge"]
-atlas = ExtResource("2_t05io")
-region = Rect2(0, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5m00h"]
-atlas = ExtResource("2_t05io")
-region = Rect2(16, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_81l6d"]
-atlas = ExtResource("2_t05io")
-region = Rect2(32, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lcs5s"]
-atlas = ExtResource("2_t05io")
-region = Rect2(48, 0, 16, 16)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_r1s53"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1i7ge")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5m00h")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_81l6d")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lcs5s")
-}],
-"loop": 1,
-"name": &"idle ",
-"speed": 10.0
-}]
+[ext_resource type="Texture2D" uid="uid://cfme5qk48ryk3" path="res://assets/tiros/ataqueabissal.png" id="2_6yv4d"]
+[ext_resource type="Texture2D" uid="uid://b54e3f3lp7xe0" path="res://assets/tiros/ataquealienlaranja.png" id="3_kf4x7"]
+[ext_resource type="Texture2D" uid="uid://bgslwtup7wbco" path="res://assets/tiros/ataquealienverde.png" id="4_e1rdb"]
+[ext_resource type="Texture2D" uid="uid://qp216v813moe" path="res://assets/tiros/ataquealienverm.png" id="5_gr8h5"]
+[ext_resource type="Texture2D" uid="uid://d2tdfyjainmwb" path="res://assets/tiros/ataquecaranguejo.png" id="6_xnetm"]
+[ext_resource type="Texture2D" uid="uid://dl63tt4drpsr2" path="res://assets/tiros/ataqueesqueleto.png" id="7_2f42p"]
+[ext_resource type="Texture2D" uid="uid://c1t6xsxnw4r2s" path="res://assets/tiros/ataqueminotauro.png" id="8_d6ik3"]
+[ext_resource type="Texture2D" uid="uid://bt3mand2uh2bq" path="res://assets/tiros/ataquepolvo.png" id="9_c8ilv"]
+[ext_resource type="Texture2D" uid="uid://b18e0mqju0it6" path="res://assets/tiros/ataqueslime.png" id="10_2mu7g"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i161j"]
-radius = 7.9832463
-height = 26.688671
+radius = 7.983246
+height = 15.966492
 
 [sub_resource type="Animation" id="Animation_qjftj"]
 length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("sprite_tiro:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
 
 [sub_resource type="Animation" id="Animation_1i7ge"]
 resource_name = "idle"
 length = 0.23333333
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("sprite_tiro:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.16666667),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [0, 1, 2, 3]
-}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_w6jx8"]
 _data = {
@@ -81,21 +28,74 @@ _data = {
 &"idle": SubResource("Animation_1i7ge")
 }
 
-[node name="attack_inimigo" type="Area2D" unique_id=1560179883 groups=["attack_inimigo", "tiros"]]
+[node name="attack_inimigo" type="Area2D" unique_id=1560179883 node_paths=PackedStringArray("sprites") groups=["attack_inimigo", "tirar_da_tela", "tiros"]]
 scale = Vector2(3, 3)
 collision_layer = 8
 collision_mask = 101
 script = ExtResource("1_w6jx8")
+sprites = [NodePath("Ataquepolvo"), NodePath("Ataquecaranguejo"), NodePath("Ataqueabissal"), NodePath("Ataqueesqueleto"), NodePath("Ataqueslime"), NodePath("Ataqueminotauro"), NodePath("Ataquealienverde"), NodePath("Ataquealienlaranja"), NodePath("Ataquealienverm")]
 
-[node name="sprite_tiro" type="AnimatedSprite2D" parent="." unique_id=450662796]
-sprite_frames = SubResource("SpriteFrames_r1s53")
-animation = &"idle "
+[node name="sprite_tiro" type="Sprite2D" parent="." unique_id=293240684]
 
 [node name="tiro_collision" type="CollisionShape2D" parent="." unique_id=334286180]
-position = Vector2(0.99999994, -5.9604645e-08)
+position = Vector2(0.66666675, 0.33333337)
 scale = Vector2(0.25052464, 0.44962895)
 shape = SubResource("CapsuleShape2D_i161j")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1944155510]
 libraries/ = SubResource("AnimationLibrary_w6jx8")
 autoplay = &"idle"
+
+[node name="Ataqueabissal" type="Sprite2D" parent="." unique_id=278200251]
+visible = false
+position = Vector2(0.8666668, 0.5333335)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_6yv4d")
+
+[node name="Ataquealienlaranja" type="Sprite2D" parent="." unique_id=2097293942]
+visible = false
+position = Vector2(0.8666668, 0.5333335)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("3_kf4x7")
+
+[node name="Ataquealienverde" type="Sprite2D" parent="." unique_id=2128958938]
+visible = false
+position = Vector2(0.8666668, 0.5333335)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("4_e1rdb")
+
+[node name="Ataquealienverm" type="Sprite2D" parent="." unique_id=1403557563]
+visible = false
+position = Vector2(0.8666668, 0.5333335)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("5_gr8h5")
+
+[node name="Ataquecaranguejo" type="Sprite2D" parent="." unique_id=1731733889]
+visible = false
+position = Vector2(0.8666668, 0.5333335)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("6_xnetm")
+
+[node name="Ataqueesqueleto" type="Sprite2D" parent="." unique_id=1251155513]
+visible = false
+position = Vector2(0.8666668, 0.5333335)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("7_2f42p")
+
+[node name="Ataqueminotauro" type="Sprite2D" parent="." unique_id=2014414802]
+visible = false
+position = Vector2(0.8666668, 0.5333335)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("8_d6ik3")
+
+[node name="Ataquepolvo" type="Sprite2D" parent="." unique_id=1281823532]
+visible = false
+position = Vector2(0.8666668, 0.5333335)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("9_c8ilv")
+
+[node name="Ataqueslime" type="Sprite2D" parent="." unique_id=1864934674]
+visible = false
+position = Vector2(0.8666668, 0.5333335)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("10_2mu7g")

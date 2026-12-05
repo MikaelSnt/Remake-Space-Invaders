@@ -2077,7 +2077,7 @@ sprite_frames = SubResource("SpriteFrames_i161j")
 autoplay = "default"
 
 [node name="Player_position" type="Marker2D" parent="." unique_id=251489691]
-position = Vector2(548, 1748)
+position = Vector2(548, 1745)
 
 [node name="Horda_inimigos" parent="." unique_id=1807100968 instance=ExtResource("1_yh67b")]
 cenas_fase_1 = Array[PackedScene]([ExtResource("3_x83fa"), ExtResource("3_a83if"), ExtResource("3_a83if"), ExtResource("2_mxlq6"), ExtResource("2_mxlq6")])
@@ -2139,14 +2139,17 @@ autostart = true
 
 [node name="musica_oceano" type="AudioStreamPlayer2D" parent="." unique_id=113901197]
 stream = ExtResource("23_wutn8")
+volume_db = 10.0
 parameters/looping = true
 
 [node name="musica_espaco" type="AudioStreamPlayer2D" parent="." unique_id=1947155905]
 stream = ExtResource("24_p5auj")
+volume_db = 10.0
 parameters/looping = true
 
 [node name="musica_medieval" type="AudioStreamPlayer2D" parent="." unique_id=2078733366]
 stream = ExtResource("25_p5auj")
+volume_db = 10.0
 parameters/looping = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

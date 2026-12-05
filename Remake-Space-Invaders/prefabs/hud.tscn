@@ -7,6 +7,10 @@
 [ext_resource type="Texture2D" uid="uid://ddk3creuvqa2x" path="res://assets/poderes/tiroduplo.png" id="3_li2s2"]
 [ext_resource type="Texture2D" uid="uid://buiytfmlbugub" path="res://assets/poderes/velocidade.png" id="4_7ujfc"]
 [ext_resource type="Texture2D" uid="uid://67s1y7kor72y" path="res://assets/naves/XBESTA(medieval)1-sheet.png" id="4_env85"]
+[ext_resource type="Texture2D" uid="uid://fbq8c6dqom6r" path="res://assets/poderes/escudo.png" id="5_li2s2"]
+[ext_resource type="FontFile" uid="uid://ctmw63d4tq1sn" path="res://assets/fontes/Kenney High.ttf" id="6_qvtnd"]
+[ext_resource type="Texture2D" uid="uid://dpq7hqug38k6w" path="res://assets/icones/btn_pause-normal.png" id="9_xuq52"]
+[ext_resource type="Texture2D" uid="uid://2yhua3yewo26" path="res://assets/icones/btn_pause-pressed.png" id="10_qvtnd"]
 
 [sub_resource type="Animation" id="Animation_448xx"]
 length = 0.001
@@ -45,93 +49,6 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("AnimationPlayer/vida_sprite2:frame")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("AnimationPlayer/vida_sprite3:frame")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("AnimationPlayer/vida_sprite2:self_modulate")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
-}
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("AnimationPlayer/vida_sprite3:self_modulate")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
-}
-
-[sub_resource type="Animation" id="Animation_d7ypv"]
-resource_name = "dano"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("AnimationPlayer/vida_sprite:visible")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("AnimationPlayer/vida_sprite:frame")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("AnimationPlayer/vida_sprite:self_modulate")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -314,7 +231,6 @@ tracks/3/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_li2s2"]
 _data = {
 &"RESET": SubResource("Animation_448xx"),
-&"dano": SubResource("Animation_d7ypv"),
 &"dano_dois": SubResource("Animation_env85"),
 &"dano_tres": SubResource("Animation_ia4ll"),
 &"dano_um": SubResource("Animation_mbxvq")
@@ -322,75 +238,83 @@ _data = {
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r1s53"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rakln"]
+size = Vector2(32, 36.94)
+
 [node name="HUD" type="CanvasLayer" unique_id=1071822475]
 process_mode = 3
 script = ExtResource("1_73jnp")
 tex_tiro_forte = ExtResource("2_ia4ll")
 tex_tiro_duplo = ExtResource("3_li2s2")
 tex_velocidade = ExtResource("4_7ujfc")
+tex_invuneravel = ExtResource("5_li2s2")
 
 [node name="texto_Pontos" type="Label" parent="." unique_id=2032815189]
-offset_left = 53.0
-offset_right = 184.0
-offset_bottom = 50.0
+offset_left = 11.0
+offset_top = 3.0
+offset_right = 177.0
+offset_bottom = 65.0
+theme_override_fonts/font = ExtResource("6_qvtnd")
 theme_override_font_sizes/font_size = 70
 text = "Pontos:"
 
 [node name="valor_pontos" type="Label" parent="texto_Pontos" unique_id=2008164279]
 layout_mode = 0
-offset_left = 270.0
-offset_top = 3.0
-offset_right = 430.0
-offset_bottom = 99.0
+offset_left = 177.0
+offset_right = 282.0
+offset_bottom = 62.0
+theme_override_fonts/font = ExtResource("6_qvtnd")
 theme_override_font_sizes/font_size = 70
 text = "0000"
 
 [node name="texto_Vidas" type="Label" parent="." unique_id=1061812265]
 offset_left = 11.0
 offset_top = 1803.0
-offset_right = 212.0
-offset_bottom = 1899.0
-theme_override_font_sizes/font_size = 70
+offset_right = 134.0
+offset_bottom = 1865.0
+theme_override_fonts/font = ExtResource("6_qvtnd")
+theme_override_font_sizes/font_size = 120
 text = "Vidas:"
 
 [node name="valor_vidas" type="Label" parent="texto_Vidas" unique_id=398553503]
 layout_mode = 0
 offset_left = 226.0
 offset_top = 4.0
-offset_right = 266.0
-offset_bottom = 100.0
-theme_override_font_sizes/font_size = 70
+offset_right = 271.0
+offset_bottom = 109.0
+theme_override_fonts/font = ExtResource("6_qvtnd")
+theme_override_font_sizes/font_size = 120
 text = "3"
 
 [node name="power_icone" type="Label" parent="." unique_id=1043500155]
-offset_left = 726.0
-offset_top = 1799.0
-offset_right = 963.0
-offset_bottom = 1854.0
-theme_override_font_sizes/font_size = 40
+offset_left = 702.0
+offset_top = 1776.0
+offset_right = 939.0
+offset_bottom = 1846.0
+theme_override_fonts/font = ExtResource("6_qvtnd")
+theme_override_font_sizes/font_size = 60
 text = "Efeito: "
 
 [node name="icone" type="TextureRect" parent="power_icone" unique_id=73662247]
 layout_mode = 0
-offset_left = 161.0
-offset_top = 5.0
-offset_right = 216.0
-offset_bottom = 60.0
+offset_left = 158.0
+offset_right = 213.0
+offset_bottom = 55.0
 expand_mode = 1
 stretch_mode = 5
 
 [node name="powerup_tempo" type="Label" parent="." unique_id=2116066018]
-offset_left = 727.0
-offset_top = 1846.0
-offset_right = 979.0
-offset_bottom = 1891.0
-theme_override_font_sizes/font_size = 40
+offset_left = 702.0
+offset_top = 1840.0
+offset_right = 1082.0
+offset_bottom = 1910.0
+theme_override_fonts/font = ExtResource("6_qvtnd")
+theme_override_font_sizes/font_size = 70
 text = "Tempo: o tempo"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=324957317]
 process_mode = 3
 libraries/ = SubResource("AnimationLibrary_li2s2")
-autoplay = &"dano"
 
 [node name="vida_sprite" type="Sprite2D" parent="AnimationPlayer" unique_id=1425406874]
 position = Vector2(363, 1851)
@@ -444,3 +368,11 @@ position = Vector2(808.935, 1705)
 scale = Vector2(26.97, 20.908)
 shape = SubResource("RectangleShape2D_r1s53")
 action = "direita"
+
+[node name="pausar" type="TouchScreenButton" parent="." unique_id=1839350368]
+position = Vector2(963, 3)
+scale = Vector2(3.512559, 3.0936832)
+texture_normal = ExtResource("9_xuq52")
+texture_pressed = ExtResource("10_qvtnd")
+shape = SubResource("RectangleShape2D_rakln")
+action = "pausar"

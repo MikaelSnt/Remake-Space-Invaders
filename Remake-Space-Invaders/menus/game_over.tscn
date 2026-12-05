@@ -1,12 +1,78 @@
 [gd_scene format=3 uid="uid://drmdjix0s31qi"]
 
-[ext_resource type="Script" uid="uid://dl7quypajgo78" path="res://scripts/control.gd" id="1_v8xbx"]
+[ext_resource type="Script" uid="uid://2t82a5bn0etf" path="res://scripts/game_over.gd" id="1_mq8lb"]
+[ext_resource type="FontFile" uid="uid://ctmw63d4tq1sn" path="res://assets/fontes/Kenney High.ttf" id="2_mq8lb"]
+[ext_resource type="AudioStream" uid="uid://8ugr4hp6lfea" path="res://assets/sons/Selecionar.wav" id="3_slp2k"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fejog"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r1s53"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rakln"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i161j"]
+
+[sub_resource type="Animation" id="Animation_mq8lb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer/titulo:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VBoxContainer/pontuacao:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_slp2k"]
+resource_name = "idle"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer/titulo:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.7333333, 2.5666666, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(1, 0, 0, 0), Color(1, 0, 0, 1), Color(1, 0, 0, 0), Color(1, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VBoxContainer/pontuacao:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.7333333, 2.6333334, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hl86a"]
+_data = {
+&"RESET": SubResource("Animation_mq8lb"),
+&"idle": SubResource("Animation_slp2k")
+}
 
 [node name="game_over" type="Control" unique_id=1722803522]
 layout_mode = 3
@@ -15,7 +81,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_v8xbx")
+script = ExtResource("1_mq8lb")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1082358301]
 layout_mode = 1
@@ -39,60 +105,87 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 61
 alignment = 1
 
 [node name="titulo" type="Label" parent="VBoxContainer" unique_id=144616774]
 modulate = Color(1, 0, 0, 1)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 64
+theme_override_fonts/font = ExtResource("2_mq8lb")
+theme_override_font_sizes/font_size = 300
 text = "GAME OVER"
 
 [node name="pontuacao" type="Label" parent="VBoxContainer" unique_id=823571326]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme_override_fonts/font = ExtResource("2_mq8lb")
+theme_override_font_sizes/font_size = 100
 text = "PONTUAÇÃO:"
 
 [node name="valor_pontu" type="Label" parent="VBoxContainer/pontuacao" unique_id=928969720]
 layout_mode = 0
-offset_left = 228.0
+offset_left = 581.0
 offset_top = 0.5
-offset_right = 301.0
-offset_bottom = 45.5
-theme_override_font_sizes/font_size = 32
+offset_right = 731.0
+offset_bottom = 88.5
+theme_override_fonts/font = ExtResource("2_mq8lb")
+theme_override_font_sizes/font_size = 100
 text = "0000"
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="VBoxContainer" unique_id=1236307026]
+layout_mode = 2
 
 [node name="reset_bnt" type="Button" parent="VBoxContainer" unique_id=571816016]
 modulate = Color(0, 1, 0, 1)
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
+theme_override_fonts/font = ExtResource("2_mq8lb")
+theme_override_font_sizes/font_size = 120
+theme_override_styles/normal = SubResource("StyleBoxEmpty_fejog")
 text = "JOGAR NOVAMENTE"
 
 [node name="TouchScreenButton" type="TouchScreenButton" parent="VBoxContainer/reset_bnt" unique_id=354909684]
-position = Vector2(184, 22)
-scale = Vector2(18.21609, 2.451508)
+position = Vector2(465, 53.5)
+scale = Vector2(40.414234, 6.845022)
 shape = SubResource("RectangleShape2D_r1s53")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer" unique_id=1582992586]
+layout_mode = 2
 
 [node name="voltar_menu" type="Button" parent="VBoxContainer" unique_id=2107437268]
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
+theme_override_fonts/font = ExtResource("2_mq8lb")
+theme_override_font_sizes/font_size = 120
+theme_override_styles/normal = SubResource("StyleBoxEmpty_fejog")
 text = "Voltar Para o Menu"
 
 [node name="TouchScreenButton" type="TouchScreenButton" parent="VBoxContainer/voltar_menu" unique_id=1187518624]
-position = Vector2(183, 24)
-scale = Vector2(18.066483, -2.142146)
+position = Vector2(462, 48.5)
+scale = Vector2(40.188946, 6.139913)
 shape = SubResource("RectangleShape2D_rakln")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=1745606737]
+layout_mode = 2
 
 [node name="quit" type="Button" parent="VBoxContainer" unique_id=147654251]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_mq8lb")
+theme_override_font_sizes/font_size = 120
+theme_override_styles/normal = SubResource("StyleBoxEmpty_fejog")
 text = "QUIT"
 
 [node name="TouchScreenButton" type="TouchScreenButton" parent="VBoxContainer/quit" unique_id=718898993]
-position = Vector2(184, 21.5)
-scale = Vector2(17.96578, -1.7140021)
+position = Vector2(460, 60.499996)
+scale = Vector2(32.808807, -4.882506)
 shape = SubResource("RectangleShape2D_i161j")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=927292945]
+libraries/ = SubResource("AnimationLibrary_hl86a")
+autoplay = &"idle"
+
+[node name="som_selecionar" type="AudioStreamPlayer2D" parent="." unique_id=195292544]
+stream = ExtResource("3_slp2k")
+volume_db = 20.0
 
 [connection signal="pressed" from="VBoxContainer/reset_bnt" to="." method="_on_reset_bnt_pressed"]
 [connection signal="pressed" from="VBoxContainer/voltar_menu" to="." method="_on_voltar_menu_pressed"]

@@ -2,7 +2,7 @@
 
 ### 💻 Desenvolvimento (DEV)
 - **Mikael**
-- **Fernando**
+
 
 ### 📜 Game Design Document (GDD)
 - **Fernando**

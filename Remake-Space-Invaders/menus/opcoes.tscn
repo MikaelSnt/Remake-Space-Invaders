@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://b6fc1bdqkitr2"]
+
+[ext_resource type="Script" uid="uid://clltju60oyhcp" path="res://scripts/opcoes.gd" id="1_dfkwc"]
+[ext_resource type="Texture2D" uid="uid://dk7qx6qfyxfrp" path="res://assets/fundos/fundo_opcoes.png" id="2_c5mue"]
+[ext_resource type="Texture2D" uid="uid://dae2bnuocevyh" path="res://assets/icones/Sound-Three.png" id="3_koomi"]
+[ext_resource type="Texture2D" uid="uid://t4vkm6o1jpy1" path="res://assets/icones/Sound-None.png" id="4_sobvt"]
+[ext_resource type="Texture2D" uid="uid://6kybgj5xtibf" path="res://assets/icones/ToggleOn.png" id="5_q5m25"]
+[ext_resource type="Texture2D" uid="uid://dpn80fv8mubbd" path="res://assets/icones/ToggleOff.png" id="6_agmsh"]
+[ext_resource type="Texture2D" uid="uid://dowwg1sdsniho" path="res://assets/icones/Music-On.png" id="7_avt6h"]
+[ext_resource type="Texture2D" uid="uid://g0x4hc7m6587" path="res://assets/icones/Music-Off.png" id="8_lrop1"]
+[ext_resource type="FontFile" uid="uid://ctmw63d4tq1sn" path="res://assets/fontes/Kenney High.ttf" id="9_c5mue"]
+[ext_resource type="AudioStream" uid="uid://8ugr4hp6lfea" path="res://assets/sons/Selecionar.wav" id="10_koomi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i161j"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r1s53"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1443323563]
+process_mode = 3
+layer = 2
+
+[node name="opcoes" type="Control" parent="." unique_id=1325533360]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dfkwc")
+
+[node name="fundo" type="Sprite2D" parent="opcoes" unique_id=558076649]
+position = Vector2(545, 932.00006)
+scale = Vector2(3.771781, 3.985423)
+texture = ExtResource("2_c5mue")
+
+[node name="som" type="TextureButton" parent="opcoes" unique_id=1241822485]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 0
+offset_left = 226.0
+offset_top = 535.0
+offset_right = 482.0
+offset_bottom = 791.0
+texture_normal = ExtResource("3_koomi")
+texture_pressed = ExtResource("4_sobvt")
+stretch_mode = 5
+
+[node name="toogle_som" type="CheckButton" parent="opcoes/som" unique_id=47868921]
+layout_mode = 0
+offset_left = 323.0
+offset_top = 29.999994
+offset_right = 470.0
+offset_bottom = 128.0
+scale = Vector2(2.0824552, 2.0906963)
+theme_override_icons/checked = ExtResource("5_q5m25")
+theme_override_icons/unchecked = ExtResource("6_agmsh")
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="opcoes/som" unique_id=904403672]
+position = Vector2(313, 136)
+scale = Vector2(-35.42235, -13.64773)
+shape = SubResource("RectangleShape2D_i161j")
+
+[node name="musica" type="TextureButton" parent="opcoes" unique_id=420074627]
+layout_mode = 0
+offset_left = 226.0
+offset_top = 1024.0
+offset_right = 482.0
+offset_bottom = 1280.0
+texture_normal = ExtResource("7_avt6h")
+texture_pressed = ExtResource("8_lrop1")
+stretch_mode = 5
+
+[node name="toogle_musica" type="CheckButton" parent="opcoes/musica" unique_id=269957673]
+layout_mode = 0
+offset_left = 323.0
+offset_top = 0.00012207031
+offset_right = 470.0
+offset_bottom = 98.00012
+scale = Vector2(2.0824552, 2.0906963)
+theme_override_icons/checked = ExtResource("5_q5m25")
+theme_override_icons/unchecked = ExtResource("6_agmsh")
+
+[node name="TouchScreenButton2" type="TouchScreenButton" parent="opcoes/musica" unique_id=1375272153]
+position = Vector2(317, 123)
+rotation = 3.1415927
+scale = Vector2(35.42235, 13.64773)
+shape = SubResource("RectangleShape2D_i161j")
+
+[node name="Voltar" type="Button" parent="opcoes" unique_id=919877480]
+layout_mode = 0
+offset_left = 179.0
+offset_top = 1579.0
+offset_right = 936.8
+offset_bottom = 1825.0
+theme_override_fonts/font = ExtResource("9_c5mue")
+theme_override_font_sizes/font_size = 120
+theme_override_styles/normal = SubResource("StyleBoxEmpty_r1s53")
+text = "Voltar para o menu"
+
+[node name="TouchScreenButton3" type="TouchScreenButton" parent="opcoes/Voltar" unique_id=759508679]
+position = Vector2(373, 136)
+rotation = -3.1415925
+scale = Vector2(41.04233, 13.64773)
+shape = SubResource("RectangleShape2D_i161j")
+
+[node name="voltar_jogo" type="Button" parent="opcoes" unique_id=575614172]
+layout_mode = 0
+offset_left = 179.0
+offset_top = 122.0
+offset_right = 936.8
+offset_bottom = 368.0
+theme_override_fonts/font = ExtResource("9_c5mue")
+theme_override_font_sizes/font_size = 120
+theme_override_styles/normal = SubResource("StyleBoxEmpty_r1s53")
+text = "voltar para o jogo"
+
+[node name="TouchScreenButton3" type="TouchScreenButton" parent="opcoes/voltar_jogo" unique_id=1919134090]
+position = Vector2(373, 136)
+rotation = -3.1415925
+scale = Vector2(41.04233, 13.64773)
+shape = SubResource("RectangleShape2D_i161j")
+
+[node name="som_selecionar" type="AudioStreamPlayer2D" parent="opcoes" unique_id=1571681274]
+stream = ExtResource("10_koomi")
+volume_db = 10.0
+
+[connection signal="pressed" from="opcoes/som" to="opcoes" method="_on_som_pressed"]
+[connection signal="toggled" from="opcoes/som/toogle_som" to="opcoes" method="_on_toogle_som_toggled"]
+[connection signal="pressed" from="opcoes/musica" to="opcoes" method="_on_musica_pressed"]
+[connection signal="toggled" from="opcoes/musica/toogle_musica" to="opcoes" method="_on_toogle_musica_toggled"]
+[connection signal="pressed" from="opcoes/Voltar" to="opcoes" method="_on_voltar_pressed"]
+[connection signal="pressed" from="opcoes/voltar_jogo" to="opcoes" method="_on_voltar_jogo_pressed"]

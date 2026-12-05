@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://bkwhrh86wvnx8"]
+
+[ext_resource type="Script" uid="uid://rk2moe7p4skf" path="res://scripts/pause.gd" id="1_t3mel"]
+[ext_resource type="FontFile" uid="uid://ctmw63d4tq1sn" path="res://assets/fontes/Kenney High.ttf" id="2_fejog"]
+[ext_resource type="AudioStream" uid="uid://8ugr4hp6lfea" path="res://assets/sons/Selecionar.wav" id="3_lqg6t"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r1s53"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r1s53"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1215530450]
+process_mode = 3
+
+[node name="pause" type="Control" parent="." unique_id=1990209350]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_t3mel")
+
+[node name="ColorRect" type="ColorRect" parent="pause" unique_id=1346911886]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(27.071815, 48.189987)
+color = Color(1, 1, 1, 0.09019608)
+
+[node name="organizacao" type="VBoxContainer" parent="pause" unique_id=1230782263]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -278.5
+offset_top = -289.5
+offset_right = 278.5
+offset_bottom = 359.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 200
+
+[node name="Continuar" type="Button" parent="pause/organizacao" unique_id=1922746744]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.9764706, 0, 1)
+theme_override_fonts/font = ExtResource("2_fejog")
+theme_override_font_sizes/font_size = 120
+theme_override_styles/normal = SubResource("StyleBoxEmpty_r1s53")
+text = "Continuar"
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="pause/organizacao/Continuar" unique_id=406859405]
+position = Vector2(366.5, 59.499992)
+scale = Vector2(33.22222, 6.714286)
+shape = SubResource("RectangleShape2D_r1s53")
+
+[node name="Opcoes" type="Button" parent="pause/organizacao" unique_id=921605726]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.029331032, 0.9217038, 1)
+theme_override_fonts/font = ExtResource("2_fejog")
+theme_override_font_sizes/font_size = 120
+theme_override_styles/normal = SubResource("StyleBoxEmpty_r1s53")
+text = "Opções"
+
+[node name="TouchScreenButton2" type="TouchScreenButton" parent="pause/organizacao/Opcoes" unique_id=814449911]
+position = Vector2(366.5, 57.49997)
+scale = Vector2(33.22222, 6.714286)
+shape = SubResource("RectangleShape2D_r1s53")
+
+[node name="Menu" type="Button" parent="pause/organizacao" unique_id=1795999168]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_fejog")
+theme_override_font_sizes/font_size = 120
+theme_override_styles/normal = SubResource("StyleBoxEmpty_r1s53")
+text = "Voltar Para o Menu"
+
+[node name="TouchScreenButton3" type="TouchScreenButton" parent="pause/organizacao/Menu" unique_id=1245294166]
+position = Vector2(366.5, 60.499878)
+scale = Vector2(40.214695, 8.691606)
+shape = SubResource("RectangleShape2D_r1s53")
+
+[node name="som_selecionar" type="AudioStreamPlayer2D" parent="." unique_id=147606495]
+stream = ExtResource("3_lqg6t")
+volume_db = 10.0
+
+[connection signal="pressed" from="pause/organizacao/Continuar" to="pause" method="_on_continuar_pressed"]
+[connection signal="pressed" from="pause/organizacao/Opcoes" to="pause" method="_on_opcoes_pressed"]
+[connection signal="pressed" from="pause/organizacao/Menu" to="pause" method="_on_menu_pressed"]

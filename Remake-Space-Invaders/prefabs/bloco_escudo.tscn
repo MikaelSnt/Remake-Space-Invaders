@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://btfgs5bn3q8te"]
 
 [ext_resource type="Script" uid="uid://xi3smjrbtnfa" path="res://scripts/bloco_escudo.gd" id="1_qujyk"]
+[ext_resource type="AudioStream" uid="uid://ll0ctn8jdgsx" path="res://assets/sons/Tiro2(2).wav" id="2_1j8yr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r1s53"]
 size = Vector2(27.4375, 30)
@@ -16,3 +17,6 @@ script = ExtResource("1_qujyk")
 light_mask = 4
 visibility_layer = 7
 shape = SubResource("RectangleShape2D_r1s53")
+
+[node name="som_dano" type="AudioStreamPlayer2D" parent="." unique_id=205208134]
+stream = ExtResource("2_1j8yr")

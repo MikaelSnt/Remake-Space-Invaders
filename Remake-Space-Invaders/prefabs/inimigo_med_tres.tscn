@@ -64,6 +64,7 @@ scale = Vector2(1.5, 1.5)
 collision_layer = 2
 collision_mask = 48
 script = ExtResource("1_8a6c7")
+sou_inimigo = 5
 
 [node name="sprite_inimigo" type="Sprite2D" parent="." unique_id=2049634246]
 scale = Vector2(2, 2)
